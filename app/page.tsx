@@ -215,15 +215,15 @@ export default function Home() {
         </div>
         <div className="status-table" role="table" aria-label="Credential ladder">
           <div className="table-row table-head" role="row">
-            <span>Step</span>
-            <span>Badge</span>
-            <span>What we looked for</span>
-            <span>Plain meaning</span>
+            <span role="columnheader">Step</span>
+            <span role="columnheader">Badge</span>
+            <span role="columnheader">What we looked for</span>
+            <span role="columnheader">Plain meaning</span>
           </div>
           {credentialLevels.map((level) => (
             <div className="table-row" role="row" key={level.title}>
-              <span className="step-cell">{level.level}</span>
-              <span className="badge-cell">
+              <span className="step-cell" role="cell">{level.level}</span>
+              <span className="badge-cell" role="cell">
                 <Image
                   src={level.badgeImage}
                   alt={`${level.title} badge`}
@@ -235,8 +235,8 @@ export default function Home() {
                   <small>{level.publicLabel}</small>
                 </span>
               </span>
-              <span>{level.evidenceRequired}</span>
-              <span>{level.note}</span>
+              <span role="cell">{level.evidenceRequired}</span>
+              <span role="cell">{level.note}</span>
             </div>
           ))}
         </div>
